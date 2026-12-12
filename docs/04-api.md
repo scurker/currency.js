@@ -30,11 +30,21 @@ currency("123.45").add(.01).intValue; // => 12346
 
 ## Methods
 
+Each call to `add`, `subtract`, `multiply`, or `divide` returns a new currency instance. Keep the return value or chain calls to use the result. The original amount stays the same.
+
+```js
+var subtotal = currency(10);
+var total = subtotal.add(2).multiply(3);
+
+subtotal.value; // => 10
+total.value;    // => 36
+```
+
 ### add
 
 `currency.add( value )`
 
-Adds a `string`, `number`, or `currency` value to the current currency instance.
+Adds a `string`, `number`, or `currency` value to the current amount.
 
 ```js
 currency(123.45).add(.01); // => "123.46"
@@ -44,7 +54,7 @@ currency(123.45).add(.01); // => "123.46"
 
 `currency.subtract( value )`
 
-Subtracts a `string`, `number`, or `currency` value to the current currency instance.
+Subtracts a `string`, `number`, or `currency` value from the current amount.
 
 ```js
 currency(123.45).subtract(.01); // => "123.44"
@@ -54,7 +64,7 @@ currency(123.45).subtract(.01); // => "123.44"
 
 `currency.multiply( number )`
 
-Multiplies the current currency instance by `number`.
+Multiplies the current amount by `number`.
 
 ```js
 currency(123.45).multiply(2); // => "246.90"
@@ -64,7 +74,7 @@ currency(123.45).multiply(2); // => "246.90"
 
 `currency.divide( number )`
 
-Divides the current currency instance by `number`.
+Divides the current amount by `number`.
 
 ```js
 currency(123.45).divide(2); // => "61.73"
