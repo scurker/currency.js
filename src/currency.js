@@ -190,7 +190,8 @@ currency.prototype = {
 
   /**
    * Formats the value as a string according to the formatting settings.
-   * @param {boolean} useSymbol - format with currency symbol
+   * @param {Object|Function} [options] - Settings to override for this call, or a
+   * formatter that receives the currency instance and its settings.
    * @returns {string}
    */
   format(options) {
