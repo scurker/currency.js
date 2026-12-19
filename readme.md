@@ -105,6 +105,22 @@ euro("2.573.693,75").add("100.275,50").format();  // "€2.673.969,25"
 euro("1.237,72").subtract(300).format();          // "€937,72"
 ```
 
+### Rounding
+
+When a value falls exactly halfway between two amounts at the selected precision, currency.js rounds toward positive infinity, following `Math.round`. At the default precision of two decimal places, this can make a refund differ from the original charge by a cent.
+
+```javascript
+currency(2.675).value;   // 2.68
+currency(-2.675).value;  // -2.67
+```
+
+To reverse a charge exactly, negate the amount you actually charged.
+
+```javascript
+const charge = currency(2.675);
+charge.multiply(-1).value;  // -2.68
+```
+
 ### Options
 
 *currency.js* comes with its own set of default options conforming to USD. You can customize these according to your locale.
