@@ -439,6 +439,19 @@ test('should handle negative rounding when using increments', t => {
   t.is(c(-1.09).toString(), '-1.10', 'value is not rounded to -1.10');
 });
 
+test('should not format a negative value that rounds to zero as negative', t => {
+  let c = value => currency(value, { increment: .05 });
+
+  t.is(c(-0.01).format(), '$0.00', 'value is not formatted as $0.00');
+  t.is(c(-0.02).format(), '$0.00', 'value is not formatted as $0.00');
+  t.is(c(0.01).format(), '$0.00', 'value is not formatted as $0.00');
+  t.is(c(-0.03).format(), '-$0.05', 'value is not formatted as -$0.05');
+  t.is(c(-1.01).format(), '-$1.00', 'value is not formatted as -$1.00');
+  t.is(currency(-0.01, { increment: .05, negativePattern: '! (#)' }).format(), '$0.00', 'value is not formatted as $0.00');
+  t.is(currency(-2, { increment: 5, precision: 0 }).format(), '$0', 'value is not formatted as $0');
+  t.is(currency(-3, { increment: 5, precision: 0 }).format(), '-$5', 'value is not formatted as -$5');
+});
+
 test('should round only the final value to nearest increment', t => {
   let c = value => currency(value, { increment: .05 });
 
