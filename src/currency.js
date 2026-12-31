@@ -95,11 +95,14 @@ function parse(value, opts, useRounding = true) {
  */
 function format(currency, settings) {
   let { pattern, negativePattern, symbol, separator, decimal, groups } = settings
-    , split = ('' + currency).replace(/^-/, '').split('.')
+    , value = '' + currency
+    , split = value.replace(/^-/, '').split('.')
     , dollars = split[0]
     , cents = split[1];
 
-  return (currency.value >= 0 ? pattern : negativePattern)
+  // Choose the pattern from the displayed (rounded) value, so a negative
+  // amount that rounds to zero with an increment is not shown as -$0.00.
+  return (parseFloat(value) >= 0 ? pattern : negativePattern)
     .replace('!', symbol)
     .replace('#', dollars.replace(groups, '$1' + separator) + (cents ? decimal + cents : ''));
 }
